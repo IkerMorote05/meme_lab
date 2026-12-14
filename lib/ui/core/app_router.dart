@@ -40,20 +40,16 @@ GoRouter crearRouter({
               path: rutaPlantillas,
               name: 'plantillas',
               builder: (context, state) => PlantillasPantalla(
-                viewModel: PlantillasViewModel(
-                  repository,
-                  consulta: state.uri.queryParameters['q'] ?? '',
-                ),
+                repository: repository,
+                consulta: state.uri.queryParameters['q'] ?? '',
               ),
               routes: [
                 GoRoute(
                   path: ':id',
                   name: 'plantilla',
                   builder: (context, state) => DetallePlantillaPantalla(
-                    viewModel: DetallePlantillaViewModel(
-                      repository,
-                      state.pathParameters['id']!,
-                    ),
+                    repository: repository,
+                    id: state.pathParameters['id']!,
                   ),
                 ),
               ],
